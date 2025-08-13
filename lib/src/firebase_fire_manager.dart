@@ -11,23 +11,7 @@ import 'package:flutter/foundation.dart';
 typedef SelectNotificationCallback = Future<dynamic> Function(String? payload);
 
 class FirebaseFireManager {
-  // Push message handler
-  // final OnPushMessage onPushMessage;
-
-  // // Facebook SDK credentials
-  // final String facebookAppId;
-  // final String facebookClientToken;
-
-  // Managers
-  // late final CloudMessagingManager _cloudMessagingManager;
   late final AnalyticsManager _analyticsManager;
-
-  // Local notification
-  // late final LocalNotification _localNotification;
-
-  // Platform;
-  // Platform? _platform;
-
   // // Flags
   // bool _hasGms = true;
 
@@ -44,19 +28,9 @@ class FirebaseFireManager {
       // _platform ??= const LocalPlatform();
 
       _firebaseApp = await _initializeFirebaseApp();
-
-      // Initialize cloud messaging
-      // _cloudMessagingManager = CloudMessagingManager(canInitialize: _hasGms, onMessage: onPushMessage);
-      // unawaited(_cloudMessagingManager.init());
-
       // Initialize crashlytics & analytics
       _analyticsManager = AnalyticsManager();
       await _analyticsManager.init();
-
-      // // Initialize local notification
-      // _localNotification = LocalNotification();
-      // await _localNotification.init();
-
       _initCompleter.complete();
     }
   }
